@@ -39,7 +39,7 @@ export function FileInput({ id, label, accept, maxBytes, hint, onChange, "aria-d
           <p className="mt-1 truncate text-[13px] text-muted">{file ? file.name : hint}</p>
         </div>
       </div>
-      <input ref={input} id={id} aria-describedby={describedBy} type="file" accept={accept} className="sr-only" tabIndex={-1} onChange={(e) => choose(e.target.files?.[0] ?? null)} />
+      <input ref={input} id={id} aria-describedby={describedBy} type="file" aria-label={label} accept={accept} className="sr-only" tabIndex={-1} onChange={(e) => choose(e.target.files?.[0] ?? null)} />
       {error && <p role="alert" className="mt-1.5 text-[13px] text-red-700">{error}</p>}
     </div>
   );

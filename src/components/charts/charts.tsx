@@ -41,7 +41,7 @@ export function RevenueChart({ data, bucket, currency }: Props) {
           <defs><linearGradient id="revenue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={GREEN} stopOpacity={0.16} /><stop offset="100%" stopColor={GREEN} stopOpacity={0} /></linearGradient></defs>
           {axes(bucket, currency)}
           <Tooltip content={<Tip currency={currency} bucket={bucket} />} cursor={{ stroke: "#9ca3af", strokeDasharray: "3 3" }} />
-          <Area name="Revenue" dataKey="revenue" type="monotone" stroke={GREEN} strokeWidth={2} fill="url(#revenue)" activeDot={{ r: 4, stroke: "#fff", strokeWidth: 2 }} isAnimationActive={false} />
+          <Area name="Revenue" dataKey="revenue" type="linear" stroke={GREEN} strokeWidth={2} fill="url(#revenue)" activeDot={{ r: 4, stroke: "#fff", strokeWidth: 2 }} isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

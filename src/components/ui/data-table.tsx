@@ -53,7 +53,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, href, sort,
             {rows.map((row) => (
               <tr key={row.id} className="relative transition-colors hover:bg-gray-50">
                 {columns.map((c, i) => (
-                  <td key={c.header} className={cn("px-5 py-3 align-middle", c.align === "right" && "tabular text-right whitespace-nowrap", c.className)}>
+                  <td key={c.header} className={cn("px-5 py-3 align-middle whitespace-nowrap", c.align === "right" && "tabular text-right whitespace-nowrap", c.className)}>
                     {/* the first cell's link stretches over the row, so the whole row is clickable but only one tab stop */}
                     {i === 0 && href ? <Link href={href(row)} className="font-medium after:absolute after:inset-0">{c.cell(row)}</Link> : c.cell(row)}
                   </td>

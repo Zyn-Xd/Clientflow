@@ -37,7 +37,7 @@ export function UserMenu({ name, email, avatar }: { name: string; email: string;
       <div className="px-2.5 py-2"><p className="truncate text-sm font-medium">{name || "Your account"}</p><p className="truncate text-[13px] text-muted">{email}</p></div>
       <div className="my-1.5 border-t border-line" />
       <Link href="/settings/account" className={menuItem}><CircleUser aria-hidden />Account settings</Link>
-      <form action={signOut}><button className={menuItem}><LogOut aria-hidden />Sign out</button></form>
+      <form action={signOut}><button type="submit" className={menuItem}><LogOut aria-hidden />Sign out</button></form>
     </Menu>
   );
 }

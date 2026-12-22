@@ -11,7 +11,7 @@ begin
   if found and private.my_role(v_ws) is not null then return v_ws; end if;
   v_ws := public.create_workspace('Demo Creative Studio', 'Creative agency', 'hello@demo-studio.example', '+234 800 000 0000', 'NG', 'NGN', 'Africa/Lagos', true);
   v_today := private.today(v_ws);
-  update public.workspace_settings set default_tax_rate = 7.5, default_payment_instructions = 'Demo only. Do not pay this invoice.', invoice_footer = 'Sample invoice from a demo workspace' where workspace_id = v_ws;
+  update public.workspace_settings set default_tax_rate = 7.5, default_payment_instructions = 'Demo only. Do not pay this invoice.', invoice_footer = 'Sample invoice from a demo workspace.' where workspace_id = v_ws;
   update public.workspaces set address = '1 Sample Street, Lagos' where id = v_ws;
 
   with ins as (
@@ -39,9 +39,9 @@ begin
     perform public.mark_invoice_sent(v_inv);
     select total into v_total from public.invoices where id = v_inv;
     if i = 9 then perform public.cancel_invoice(v_inv);
-    elsif i < 20 and i <> 17 then
+    elsif i not in (17, 21, 23, 24) then
       perform public.record_payment(v_ws, v_inv, null, v_total, (array['bank_transfer', 'card', 'pos', 'cash']::public.payment_method[])[1 + i % 4], 'DEMO-' || (1000 + i), least(v_issue + 3 + (i * 5) % 14, v_today), null, gen_random_uuid());
-    elsif i in (17, 21, 23) then
+    elsif i in (17, 23) then
       perform public.record_payment(v_ws, v_inv, null, v_total * 2 / 5, 'bank_transfer', 'DEMO-' || (1000 + i), least(v_issue + 5, v_today), 'Part payment', gen_random_uuid());
     end if;
   end loop;
@@ -50,8 +50,8 @@ begin
   end loop;
 
   for r in select * from (values
-    ('Office rent', 'Rent & utilities', 25000000, 30, 6), ('Electricity and diesel', 'Rent & utilities', 6800000, 21, 8),
-    ('Team salaries', 'Salaries & wages', 42000000, 30, 6), ('Design software', 'Software & internet', 3850000, 30, 6),
+    ('Office rent', 'Rent & utilities', 15000000, 30, 6), ('Electricity and diesel', 'Rent & utilities', 6800000, 21, 8),
+    ('Team salaries', 'Salaries & wages', 28000000, 30, 6), ('Design software', 'Software & internet', 3850000, 30, 6),
     ('Internet subscription', 'Software & internet', 2500000, 30, 6), ('Client site visits', 'Transport & travel', 1850000, 13, 13),
     ('Instagram ads', 'Marketing', 4500000, 24, 7), ('Printing and materials', 'Supplies & stock', 3300000, 17, 10),
     ('Bank transfer charges', 'Bank charges', 215000, 28, 6)) x (title, cat, amount, every, n)
@@ -59,11 +59,15 @@ begin
     select id into v_cat from public.expense_categories where workspace_id = v_ws and name = r.cat;
     for i in 0..r.n - 1 loop
       insert into public.expenses (workspace_id, category_id, title, amount, spent_on, method)
-      values (v_ws, v_cat, r.title, r.amount + (i * 37 % 11) * (r.amount / 60), v_today - 2 - i * r.every, 'bank_transfer');
+      values (v_ws, v_cat, r.title, r.amount + (i * 37 % 11) * (r.amount / 60), v_today - 1 - char_length(r.title) % 9 - i * r.every, 'bank_transfer');
     end loop;
   end loop;
   -- seeding should not leave a pile of unread notifications
   delete from public.notifications where workspace_id = v_ws;
+  -- and the history should read like a history: spread the main events out over past days
+  delete from public.activity_logs where workspace_id = v_ws and entity_type in ('expense', 'payment');
+  update public.activity_logs a set created_at = now() - (o.n * 17 - 14) * interval '1 hour'
+  from (select id, row_number() over (order by id desc) n from public.activity_logs where workspace_id = v_ws) o where o.id = a.id;
   return v_ws;
 end $$;
 revoke all on function public.create_demo_workspace from public, anon;

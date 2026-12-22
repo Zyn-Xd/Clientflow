@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { UserError } from "@/lib/action";
 
 const LIMITS = {
-  "sign-in": [10, 300], "sign-up": [5, 3600], "password-reset": [5, 3600], contact: [5, 3600],
+  "sign-in": [20, 300], "sign-up": [20, 3600], "password-reset": [10, 3600], contact: [5, 3600],
   checkout: [10, 600], "invoice-email": [40, 3600], invite: [40, 3600], password: [8, 900],
 } as const satisfies Record<string, readonly [max: number, windowSeconds: number]>;
 

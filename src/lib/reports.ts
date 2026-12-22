@@ -55,10 +55,10 @@ export async function buildReport(context: AppContext, type: ReportType, range: 
       const m = await getMetrics(context, range);
       const net = m.revenue - m.expenses;
       return {
-        ...base, metrics: m, definition: "Net income = payments received minus expenses recorded in the period. Unpaid invoices are not counted until money arrives (cash basis).",
+        ...base, metrics: m, definition: "Net income = payments received minus expenses recorded in the period. Unpaid invoices are not counted until money arrives (cash basis). Dates with no money in or out are not listed.",
         summary: [["Revenue", money(m.revenue)], ["Expenses", money(m.expenses)], ["Net income", money(net)], ["Margin", m.revenue > 0 ? `${Math.round((net / m.revenue) * 100)}%` : "n/a"]],
         columns: [{ label: m.bucket === "month" ? "Month starting" : m.bucket === "week" ? "Week starting" : "Date", type: "date" }, { label: "Revenue", type: "money" }, { label: "Expenses", type: "money" }, { label: "Net income", type: "money" }],
-        rows: m.series.map((s) => [s.date, s.revenue, s.expenses, s.revenue - s.expenses]),
+        rows: m.series.filter((s) => s.revenue || s.expenses).map((s) => [s.date, s.revenue, s.expenses, s.revenue - s.expenses]),
       };
     }
     case "revenue": {

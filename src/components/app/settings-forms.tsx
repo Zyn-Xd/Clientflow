@@ -32,8 +32,8 @@ function ImageSetting({ current, removed, setRemoved, onChange, label }: { curre
 
 type Business = { name: string; businessType: string; email: string; phone: string; address: string; country: string; currency: string; timezone: string };
 export function BusinessForm({ values, logo, currencyLocked }: { values: Business; logo: string | null; currencyLocked: boolean }) {
-  const [file, setFile] = useState<File | null>(null), [removed, setRemoved] = useState(false);
-  const { register, submit, errors, formError, submitting } = useActionForm<Business>({ schema: businessSettingsSchema, defaultValues: values, action: (v) => saveBusiness(removed, withFile(file), v), onSuccess: () => { setRemoved(false); toast.success("Business details saved"); } });
+  const [file, setFile] = useState<File | null>(null), [removed, setRemoved] = useState(false), [saves, setSaves] = useState(0);
+  const { register, submit, errors, formError, submitting } = useActionForm<Business>({ schema: businessSettingsSchema, defaultValues: values, action: (v) => saveBusiness(removed, withFile(file), v), onSuccess: () => { setRemoved(false); setFile(null); setSaves(saves + 1); toast.success("Business details saved"); } });
   const types = BUSINESS_TYPES.includes(values.businessType) ? BUSINESS_TYPES : [values.businessType, ...BUSINESS_TYPES];
   return (
     <form method="post" onSubmit={submit} noValidate className="space-y-4">
@@ -44,7 +44,7 @@ export function BusinessForm({ values, logo, currencyLocked }: { values: Busines
           <Field label="Email" optional error={errors.email?.message}><Input type="email" {...register("email")} /></Field>
           <Field label="Phone" optional error={errors.phone?.message}><Input type="tel" {...register("phone")} /></Field>
           <Field label="Address" optional className="sm:col-span-2" error={errors.address?.message}><Textarea rows={2} {...register("address")} /></Field>
-          <div className="sm:col-span-2"><p className="mb-1.5 text-[13px] font-medium text-gray-700">Logo</p><ImageSetting label="logo" current={logo} removed={removed} setRemoved={setRemoved} onChange={setFile} /></div>
+          <div className="sm:col-span-2"><p className="mb-1.5 text-[13px] font-medium text-gray-700">Logo</p><ImageSetting key={saves} label="logo" current={logo} removed={removed} setRemoved={setRemoved} onChange={setFile} /></div>
         </div>
       </Card>
       <Card title="Location and money">
@@ -91,13 +91,13 @@ export function InvoiceSettingsForm({ values }: { values: InvoiceSettings }) {
 
 const profileSchema = z.object({ fullName: z.string().trim().min(1, "Full name is required").max(120) });
 export function ProfileForm({ fullName, avatar }: { fullName: string; avatar: string | null }) {
-  const [file, setFile] = useState<File | null>(null), [removed, setRemoved] = useState(false);
-  const { register, submit, errors, formError, submitting } = useActionForm({ schema: profileSchema, defaultValues: { fullName }, action: (v) => saveProfile(removed, withFile(file), v), onSuccess: () => { setRemoved(false); toast.success("Profile saved"); } });
+  const [file, setFile] = useState<File | null>(null), [removed, setRemoved] = useState(false), [saves, setSaves] = useState(0);
+  const { register, submit, errors, formError, submitting } = useActionForm({ schema: profileSchema, defaultValues: { fullName }, action: (v) => saveProfile(removed, withFile(file), v), onSuccess: () => { setRemoved(false); setFile(null); setSaves(saves + 1); toast.success("Profile saved"); } });
   return (
     <Card title="Profile">
       <form method="post" onSubmit={submit} noValidate className="space-y-4">
         <Field label="Full name" error={errors.fullName?.message}><Input autoComplete="name" {...register("fullName")} /></Field>
-        <div><p className="mb-1.5 text-[13px] font-medium text-gray-700">Profile picture</p><ImageSetting label="picture" current={avatar} removed={removed} setRemoved={setRemoved} onChange={setFile} /></div>
+        <div><p className="mb-1.5 text-[13px] font-medium text-gray-700">Profile picture</p><ImageSetting key={saves} label="picture" current={avatar} removed={removed} setRemoved={setRemoved} onChange={setFile} /></div>
         <FormError>{formError}</FormError><Button type="submit" loading={submitting}>Save profile</Button>
       </form>
     </Card>
