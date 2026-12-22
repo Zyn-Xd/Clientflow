@@ -32,6 +32,7 @@ export default async function SharedInvoicePage({ params, searchParams }: PagePr
   const notice = typeof payment === "string" && (payment !== "confirmed" || invoice.amount_paid > 0) ? NOTICES[payment] : undefined;
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10 print:p-0">
+      <h1 className="sr-only">Invoice {invoice.number} from {invoice.business.name}</h1>
       {notice && <div role="status" className={cn("mb-4 flex items-center gap-3 rounded-xl border p-4 text-sm print:hidden", notice.tone)}><notice.icon className="size-5 shrink-0" aria-hidden />{notice.text}</div>}
       <div className={cn("grid items-start gap-4 print:block", payable && "lg:grid-cols-[1fr_20rem]")}>
         <div className={payable ? "order-2 lg:order-1" : ""}>
