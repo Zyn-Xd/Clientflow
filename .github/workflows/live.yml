@@ -1,0 +1,27 @@
+name: Live site
+# Opens the public site from outside, so a problem with the site can be told apart from a blocked network.
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env: { SITE: https://clientflow-kappa-two.vercel.app }
+    steps:
+      - name: Pages respond as expected
+        run: |
+          failed=0
+          expect() { # path, status, redirect (optional)
+            got=$(curl -s -o /dev/null -m 20 --retry 3 --retry-all-errors -w '%{http_code} %{redirect_url}' "$SITE$1")
+            if [ "$got" = "$2 ${3:+$SITE$3}" ]; then echo "ok    $1 $got"; else echo "::error::$1 expected '$2 ${3:-}' but got '$got'"; failed=1; fi
+          }
+          expect / 200
+          expect /features 200
+          expect /pricing 200
+          expect /sign-in 200
+          expect /sign-up 200
+          expect /forgot-password 200
+          expect /dashboard 307 '/sign-in?next=%2Fdashboard'
+          expect /admin 307 '/sign-in?next=%2Fadmin'
+          expect '/auth/confirm?code=not-real' 307 '/sign-in?error=link'
+          expect /api/cron/daily 401
+          exit $failed
