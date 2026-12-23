@@ -13,7 +13,13 @@ export function supabaseEnv() {
 }
 
 export const serviceRoleKey = () => read("SUPABASE_SERVICE_ROLE_KEY");
-export const appUrl = () => (read("NEXT_PUBLIC_APP_URL") ?? "http://localhost:3000").replace(/\/$/, "");
+/** On Vercel, a forgotten NEXT_PUBLIC_APP_URL falls back to the project's own address, so email links never point at localhost. */
+export function appUrl() {
+  const vercel = read("VERCEL_PROJECT_PRODUCTION_URL");
+  return (read("NEXT_PUBLIC_APP_URL") ?? (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
+}
+/** Supabase user ids that may open /admin. Ids, not emails: an id can never pass to someone else. */
+export const siteAdminIds = () => (read("ADMIN_USER_IDS") ?? "").toLowerCase().split(",").map((id) => id.trim()).filter(Boolean);
 export const cronSecret = () => read("CRON_SECRET");
 export const contactInbox = () => read("CONTACT_EMAIL");
 

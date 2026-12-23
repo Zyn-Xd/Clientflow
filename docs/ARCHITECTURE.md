@@ -28,7 +28,7 @@ A *workspace* is one business. Every business table has a `workspace_id`.
 
 `src/lib/permissions.ts` mirrors the SQL role matrix for the interface. The SQL version is the one that protects data; a test keeps them equal.
 
-The service-role key bypasses these rules, so it is limited to `src/lib/supabase/admin.ts`, used for: provider payments, the daily job, notification emails, rate limiting and the contact form.
+The service-role key bypasses these rules, so it is limited to `src/lib/supabase/admin.ts`, used for: provider payments, the daily job, notification emails, rate limiting, the contact form and the site owner's `/admin` page. That page is read-only, opens only for the ids in `ADMIN_USER_IDS`, and shows what kind of activity happened without customer names or amounts.
 
 ## Database
 

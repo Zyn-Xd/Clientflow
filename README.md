@@ -75,11 +75,11 @@ npx supabase db push
 
 In the dashboard under **Authentication**:
 - URL configuration: set the Site URL to your domain and add `https://yourdomain.com/**` to the redirect URLs.
-- Email templates: paste the three files in `supabase/templates`. **Sign-up and password reset will not work with the default templates.**
+- Email templates: paste the three files in `supabase/templates`. With the default templates, links work only in the browser that asked for them; these make them work on any device. Supabase's free plan needs your own SMTP connected first.
 - SMTP: connect your own (Resend offers SMTP). The built-in sender is only for testing.
 - Password security: minimum length 8, and turn on leaked-password protection if your plan has it.
 
-**2. Vercel.** Import the repository, add the variables from `.env.example`, and deploy. `vercel.json` schedules the daily job. Set `NEXT_PUBLIC_APP_URL` before building.
+**2. Vercel.** Import the repository, add the variables from `.env.example`, and deploy. `vercel.json` schedules the daily job. Set `NEXT_PUBLIC_APP_URL` to the live address. Set `ADMIN_USER_IDS` to your own user id (Supabase, Authentication, Users) to open the read-only site admin page at `/admin`.
 
 **3. Resend (optional).** Verify your domain, then set `RESEND_API_KEY` and `EMAIL_FROM`.
 

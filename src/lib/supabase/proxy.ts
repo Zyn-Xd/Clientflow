@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const APP_PATHS = ["/dashboard", "/customers", "/invoices", "/payments", "/expenses", "/reports", "/team", "/notifications", "/settings", "/onboarding"];
+const APP_PATHS = ["/dashboard", "/customers", "/invoices", "/payments", "/expenses", "/reports", "/team", "/notifications", "/settings", "/onboarding", "/admin"];
 
 /** Refreshes the session cookie and turns signed-out visitors away early. Pages and actions check again themselves. */
 export async function updateSession(request: NextRequest) {

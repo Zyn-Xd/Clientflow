@@ -1,7 +1,7 @@
 "use client";
 import { useTransition } from "react";
 import Link from "next/link";
-import { Check, ChevronsUpDown, CircleUser, FilePlus2, LogOut, Plus, ReceiptText, UserPlus, WalletCards } from "lucide-react";
+import { Check, ChevronsUpDown, CircleUser, FilePlus2, LogOut, Plus, ReceiptText, ShieldCheck, UserPlus, WalletCards } from "lucide-react";
 import { Menu, menuItem } from "@/components/ui/menu";
 import { buttonClass } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/display";
@@ -31,12 +31,13 @@ export function WorkspaceSwitcher({ current, options }: { current: string; optio
   );
 }
 
-export function UserMenu({ name, email, avatar }: { name: string; email: string; avatar: string | null }) {
+export function UserMenu({ name, email, avatar, siteAdmin }: { name: string; email: string; avatar: string | null; siteAdmin: boolean }) {
   return (
     <Menu label="Your account" className="rounded-full" trigger={<Avatar name={name || email} src={avatar} className="size-9" />}>
       <div className="px-2.5 py-2"><p className="truncate text-sm font-medium">{name || "Your account"}</p><p className="truncate text-[13px] text-muted">{email}</p></div>
       <div className="my-1.5 border-t border-line" />
       <Link href="/settings/account" className={menuItem}><CircleUser aria-hidden />Account settings</Link>
+      {siteAdmin && <Link href="/admin" className={menuItem}><ShieldCheck aria-hidden />Site admin</Link>}
       <form action={signOut}><button type="submit" className={menuItem}><LogOut aria-hidden />Sign out</button></form>
     </Menu>
   );

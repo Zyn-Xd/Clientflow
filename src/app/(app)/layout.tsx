@@ -6,6 +6,7 @@ import { CreateMenu, UserMenu, WorkspaceSwitcher } from "@/components/app/menus"
 import { Mark } from "@/components/brand";
 import { buttonClass } from "@/components/ui/button";
 import { requireContext } from "@/lib/auth";
+import { isSiteAdmin } from "@/lib/site-admin";
 import { publicUrl } from "@/lib/storage-url";
 
 export const metadata = { robots: { index: false } };
@@ -39,7 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/notifications" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className={buttonClass({ variant: "ghost" }, "relative size-9 px-0 [&_svg]:size-4.5")}>
               <Bell aria-hidden />{unread > 0 && <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand-600 ring-2 ring-white" />}
             </Link>
-            <UserMenu name={profile?.full_name ?? ""} email={user.email} avatar={publicUrl("avatars", profile?.avatar_path)} />
+            <UserMenu name={profile?.full_name ?? ""} email={user.email} avatar={publicUrl("avatars", profile?.avatar_path)} siteAdmin={isSiteAdmin(user.id)} />
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 lg:pt-8 lg:pb-12 print:max-w-none print:p-0">{children}</main>

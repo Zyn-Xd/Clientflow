@@ -17,3 +17,17 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:unit
       - run: npm run build
+  database:
+    # Tenant isolation, roles and money rules against a throwaway Supabase stack.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx --yes supabase@3.8.0 start
+      - name: Integration tests
+        run: |
+          npx --yes supabase@3.8.0 status -o env --override-name api.url=TEST_SUPABASE_URL --override-name auth.anon_key=TEST_SUPABASE_ANON_KEY --override-name auth.service_role_key=TEST_SUPABASE_SERVICE_ROLE_KEY > "$RUNNER_TEMP/supabase.env"
+          set -a; . "$RUNNER_TEMP/supabase.env"; set +a
+          npm run test:integration
