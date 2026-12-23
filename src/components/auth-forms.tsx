@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, FormError, Input } from "@/components/ui/form";
+import { PasswordMeter } from "@/components/password-meter";
 import { useActionForm } from "@/hooks/use-action-form";
 import { requestPasswordReset, resendConfirmation, setNewPassword, signIn, signUp } from "@/lib/actions/auth";
 import { emailSchema, newPasswordSchema, signInSchema, signUpSchema } from "@/lib/validations";
@@ -25,15 +27,26 @@ export function SignInForm({ next, notice }: { next: string | null; notice?: str
 }
 
 export function SignUpForm({ email }: { email?: string }) {
-  const { register, submit, errors, formError, submitting } = useActionForm({ schema: signUpSchema, defaultValues: { fullName: "", email: email ?? "", password: "" }, action: signUp });
+  const { register, control, submit, errors, formError, submitting } = useActionForm({ schema: signUpSchema, defaultValues: { fullName: "", email: email ?? "", password: "", acceptTerms: false }, action: signUp });
+  const [password, fullName, emailValue] = useWatch({ control, name: ["password", "fullName", "email"] });
   return (
     <form method="post" onSubmit={submit} noValidate className="space-y-4">
       <FormError>{formError}</FormError>
       <Field label="Full name" error={errors.fullName?.message}><Input autoComplete="name" autoFocus {...register("fullName")} /></Field>
       <Field label="Work email" error={errors.email?.message}><Input type="email" autoComplete="email" {...register("email")} /></Field>
-      <Field label="Password" hint="At least 8 characters" error={errors.password?.message}><Input type="password" autoComplete="new-password" {...register("password")} /></Field>
+      <div>
+        <Field label="Password" error={errors.password?.message}><Input type="password" autoComplete="new-password" {...register("password")} /></Field>
+        <PasswordMeter password={password} personal={[fullName, emailValue.split("@")[0]]} />
+      </div>
+      <div>
+        <div className="flex items-start gap-2.5">
+          <input id="accept-terms" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-brand-700" aria-invalid={errors.acceptTerms ? true : undefined} aria-describedby={errors.acceptTerms ? "accept-terms-error" : undefined} {...register("acceptTerms")} />
+          {/* New tabs, so reading them does not clear the form. */}
+          <label htmlFor="accept-terms" className="text-[13px] text-gray-700">I agree to the <Link href="/terms" target="_blank" className={link}>Terms</Link> and <Link href="/privacy" target="_blank" className={link}>Privacy Policy</Link></label>
+        </div>
+        {errors.acceptTerms && <p id="accept-terms-error" className="mt-1.5 text-[13px] text-red-700">{errors.acceptTerms.message}</p>}
+      </div>
       <Button type="submit" className="w-full" loading={submitting}>Create account</Button>
-      <p className="text-[13px] text-muted">By creating an account you agree to the <Link href="/terms" className={link}>Terms</Link> and <Link href="/privacy" className={link}>Privacy Policy</Link>.</p>
     </form>
   );
 }

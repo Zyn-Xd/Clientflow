@@ -19,7 +19,12 @@ const moneyOrZero = z.string().trim().refine((v) => parseMoney(v, "NGN") !== nul
 const percent = z.string().trim().regex(/^\d{1,3}(\.\d{1,2})?$/, "Enter a percentage, e.g. 7.5").refine((v) => Number(v) <= 100, "Cannot be more than 100%");
 
 export const signInSchema = z.object({ email, password: z.string().min(1, "Enter your password") });
-export const signUpSchema = z.object({ fullName: required("Full name", 120), email, password });
+export const signUpSchema = z.object({
+  fullName: required("Full name", 120),
+  email,
+  password,
+  acceptTerms: z.boolean("Agree to the Terms and Privacy Policy to continue").refine((v) => v, "Agree to the Terms and Privacy Policy to continue"),
+});
 export const emailSchema = z.object({ email });
 export const newPasswordSchema = z
   .object({ password, confirm: z.string() })
