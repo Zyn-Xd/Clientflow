@@ -79,7 +79,7 @@ In the dashboard under **Authentication**:
 - SMTP: connect your own (Resend offers SMTP). The built-in sender is only for testing.
 - Password security: minimum length 8, and turn on leaked-password protection if your plan has it.
 
-**2. Vercel.** Import the repository, add the variables from `.env.example`, and deploy. `vercel.json` schedules the daily job. Set `NEXT_PUBLIC_APP_URL` to the live address. Set `ADMIN_USER_IDS` to your own user id (Supabase, Authentication, Users) to open the read-only site admin page at `/admin`.
+**2. Vercel.** Import the repository, add the variables from `.env.example`, and deploy. Settings are read at build time, so redeploy after changing one; a deployment without the Supabase values is stopped. After each push, the "Live site" workflow opens the public pages from outside (change its `SITE` address when you add a domain). `vercel.json` schedules the daily job. Set `NEXT_PUBLIC_APP_URL` to the live address. Set `ADMIN_USER_IDS` to your own user id (Supabase, Authentication, Users) to open the read-only site admin page at `/admin`.
 
 **3. Resend (optional).** Verify your domain, then set `RESEND_API_KEY` and `EMAIL_FROM`.
 
