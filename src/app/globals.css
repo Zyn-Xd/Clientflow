@@ -10,6 +10,7 @@
   /* White text needs this step for readable contrast (5.5:1), so solid buttons use it. */
   --color-brand-700: #047857;
   --color-brand-800: #065f46;
+  --color-brand-950: #03382a;
 
   --color-ink: #111827;
   --color-muted: #6b7280;
@@ -30,7 +31,24 @@
 }
 
 @layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Marketing motion. Content is fully visible without it, including where scroll timelines are unsupported. */
+@keyframes settle { from { opacity: 0; transform: translateY(28px); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes fan-out { from { transform: translateX(-38%) rotate(-4deg); } }
+@keyframes fill-in { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-in { animation: menu-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .settle { animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px entry 220px; }
+    .fan-out { animation: fan-out linear both; animation-timeline: view(); animation-range: entry 80px entry 420px; }
+    .fill-in { transform-origin: left; animation: fill-in linear both; animation-timeline: view(); animation-range: entry 40px entry 340px; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

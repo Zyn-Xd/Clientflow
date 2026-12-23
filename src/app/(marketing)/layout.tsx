@@ -4,10 +4,10 @@ import { MobileNav } from "@/components/marketing/mobile-nav";
 import { Container } from "@/components/marketing/sections";
 import { ButtonLink } from "@/components/ui/button";
 
-const NAV = [{ href: "/features", label: "Features" }, { href: "/pricing", label: "Pricing" }, { href: "/about", label: "About" }];
+const NAV = [{ href: "/#how-it-works", label: "How it works" }, { href: "/features", label: "Features" }, { href: "/pricing", label: "Pricing" }, { href: "/about", label: "About" }];
 const FOOTER = [
-  { title: "Product", links: [...NAV.slice(0, 2), { href: "/faq", label: "Questions" }] },
-  { title: "Company", links: [NAV[2], { href: "/contact", label: "Contact" }] },
+  { title: "Product", links: [...NAV.slice(0, 3), { href: "/faq", label: "Questions" }] },
+  { title: "Company", links: [NAV[3], { href: "/contact", label: "Contact" }] },
   { title: "Legal", links: [{ href: "/privacy", label: "Privacy" }, { href: "/terms", label: "Terms" }] },
   { title: "Account", links: [{ href: "/sign-in", label: "Sign in" }, { href: "/sign-up", label: "Create an account" }] },
 ];

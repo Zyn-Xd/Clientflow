@@ -17,9 +17,9 @@ export const Points = ({ items }: { items: readonly string[] }) => (
 export function Plans() {
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
         {PLANS.map((p) => (
-          <section key={p.name} aria-label={`${p.name} plan`} className={cn("flex flex-col rounded-xl border bg-white p-6", p.available ? "border-brand-700" : "border-line")}>
+          <section key={p.name} aria-label={`${p.name} plan`} className={cn("flex w-[82%] max-w-sm shrink-0 snap-start flex-col rounded-xl border bg-white p-6 lg:w-auto lg:max-w-none", p.available ? "border-brand-700" : "border-line")}>
             <div className="flex items-center justify-between"><h3 className="text-lg font-semibold">{p.name}</h3><span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", p.available ? "bg-brand-50 text-brand-800" : "bg-gray-100 text-gray-600")}>{p.available ? "Available now" : "Planned"}</span></div>
             <p className="mt-1 text-sm text-gray-600">{p.audience}</p>
             <p className="mt-6"><span className="text-3xl font-semibold tracking-tight">{p.price}</span> <span className="text-sm text-muted">{p.period}</span></p>
@@ -45,10 +45,10 @@ export const FaqList = ({ items }: { items: readonly Faq[] }) => (
 );
 
 export const FinalCta = () => (
-  <section className="bg-brand-800 text-white">
-    <Container className="flex flex-col items-start gap-8 py-16 sm:py-20 md:flex-row md:items-center md:justify-between">
-      <div><h2 className="text-3xl font-semibold tracking-tight">Put your next invoice in ClientFlow</h2><p className="mt-3 max-w-xl text-base text-brand-100">Set up your workspace, or open a demo filled with sample data and look around first.</p></div>
-      <ButtonLink href="/sign-up" size="lg" variant="secondary" className="border-white text-brand-800">Get started for free</ButtonLink>
+  <section id="final-cta" className="bg-brand-800 text-white">
+    <Container className="flex flex-col gap-8 py-16 text-center sm:py-20 sm:text-left md:flex-row md:items-center md:justify-between">
+      <div><h2 className="text-3xl font-semibold tracking-tight">Put your next invoice in ClientFlow</h2><p className="mt-3 max-w-xl text-base text-brand-100">Set up your workspace and create it from your phone or computer.</p></div>
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row"><ButtonLink href="/sign-up" size="lg" variant="secondary" className="border-white text-brand-800">Get started for free</ButtonLink><ButtonLink href="/contact" size="lg" variant="ghost" className="border border-white/30 text-white hover:bg-white/10 hover:text-white">Talk to us</ButtonLink></div>
     </Container>
   </section>
 );
