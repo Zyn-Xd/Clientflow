@@ -1,12 +1,21 @@
 name: Live site
 # Opens the public site from outside, so a problem with the site can be told apart from a blocked network.
 on: { push: { branches: [main] }, workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: read, statuses: read }
 jobs:
   check:
     runs-on: ubuntu-latest
     env: { SITE: https://clientflow-kappa-two.vercel.app }
     steps:
+      - name: Wait for Vercel to publish this commit
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for _ in $(seq 1 40); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '[.statuses[] | select(.context == "Vercel")][0].state // "none"')
+            case $state in success) exit 0;; failure|error) echo "::error::Vercel could not deploy this commit. The reason is in the Vercel build log."; exit 1;; esac
+            sleep 8
+          done
+          echo "::error::Vercel did not finish in time."; exit 1
       - name: Pages respond as expected
         run: |
           failed=0

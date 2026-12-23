@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
 
+// These values are baked in at build time. Without them the public pages work but every sign-in page fails,
+// so stop the deployment with a clear message instead of publishing a broken site.
+const missing = ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"].filter((name) => !process.env[name]?.trim());
+if (process.env.VERCEL && missing.length) {
+  throw new Error(`Missing in Vercel > Settings > Environment Variables: ${missing.join(", ")}. Add them for this environment, then redeploy.`);
+}
+
 const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
 const isDev = process.env.NODE_ENV === "development";
 
